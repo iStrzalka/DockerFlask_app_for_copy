@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Add Tutorial - Tutorial App{% endblock %}
+
+{% block content %}
+<h2>Add New Tutorial</h2>
+
+<form method="POST" style="max-width: 600px;">
+    <div style="margin-bottom: 20px;">
+        <label for="title" style="display: block; margin-bottom: 5px; font-weight: bold;">Title:</label>
+        <input type="text" 
+               id="title" 
+               name="title" 
+               required 
+               style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="description" style="display: block; margin-bottom: 5px; font-weight: bold;">Description:</label>
+        <textarea id="description" 
+                  name="description" 
+                  rows="6" 
+                  style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; resize: vertical;"></textarea>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <button type="submit" 
+                style="background: #28a745; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 16px; margin-right: 10px;">
+            Add Tutorial
+        </button>
+        <a href="{{ url_for('main.index') }}" 
+           style="background: #6c757d; color: white; text-decoration: none; padding: 12px 24px; border-radius: 4px; display: inline-block;">
+            Cancel
+        </a>
+    </div>
+</form>
+{% endblock %}
